@@ -1,0 +1,22 @@
+services:
+  baby-cry-detector:
+    build: .
+    container_name: baby-cry-detector
+    restart: unless-stopped
+
+    # If your MQTT broker is Home Assistant and you use "homeassistant.local",
+    # DNS/mDNS may not resolve inside Docker. Prefer using the IP address.
+    environment:
+      RTSP_URL: "rtsp://admin:admin@192.168.2.58:8554/Streaming/Channels/101"
+      MQTT_HOST: "192.168.2.250"     # <-- set to your HA or MQTT broker IP
+      MQTT_PORT: "1883"
+      MQTT_USERNAME: "homeassistant"
+      MQTT_PASSWORD: "7872009"
+
+      # Optional identity overrides:
+      DEVICE_NAME: "SmartBaby10 Cry Detector"
+      DEVICE_ID: "smartbaby10_cry"
+
+    # Optional but often helpful for local network device access / name resolution:
+      network_mode: host
+
